@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200">
+  <defs>
+    <style>
+      .bond { stroke: #000; stroke-width: 2; fill: none; stroke-linecap: round; }
+      .atom { font-family: Arial, Helvetica, sans-serif; font-size: 14px; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 13px; }
+    </style>
+  </defs>
+
+  <!-- left benzene hexagon -->
+  <g transform="translate(120,100)">
+    <!-- hexagon points -->
+    <polyline class="bond" points="-70,-20 -35,-60 35,-60 70,-20 35,20 -35,20 -70,-20"/>
+    <!-- shared bond to right ring (overlap edge already represented by hexagon) -->
+  </g>
+
+  <!-- right pyridine-like ring (fused) -->
+  <g transform="translate(205,100)">
+    <polyline class="bond" points="-70,-20 -35,-60 35,-60 70,-20 35,20 -35,20 -70,-20"/>
+    <!-- label N at top-right position -->
+    <text class="atom" x="40" y="-35">N</text>
+  </g>
+
+  <!-- draw fusion: connect left and right by overlapping edge -->
+  <g>
+    <!-- bonds between rings (shared edge already in polygons visually) -->
+    <!-- place =O at position 4 (keto) on the right ring (bottom side) -->
+    <line class="bond" x1="306" y1="120" x2="336" y2="120" />
+    <text class="label" x="342" y="124">=O</text>
+
+    <!-- place COOH substituent at position 2 (top-left of right ring) -->
+    <line class="bond" x1="250" y1="45" x2="250" y2="15"/>
+    <polyline class="bond" points="250,15 235,5 230,-15" />
+    <text class="label" x="200" y="-5">HO</text>
+    <text class="label" x="215" y="18">C(=O)</text>
+    <!-- better explicit COOH label -->
+    <text class="label" x="234" y="-18">COOH</text>
+  </g>
+
+  <!-- aromatic circle hints (optional) -->
+  <g transform="translate(120,100)">
+    <circle cx="0" cy="0" r="8" fill="none" stroke="none" />
+  </g>
+
+  <!-- caption -->
+  <text x="20" y="185" class="label">Kynurenic acid — 4-oxo-1H-quinoline-2-carboxylic acid (C10H7NO3)</text>
+</svg>
